@@ -80,3 +80,20 @@ main {
   flex: 1;
   padding-top: 60px; 
 }
+
+.theme-btn {
+  flex-shrink: 0;
+  margin-left: 8px;
+  background: none;
+  border: 1px solid #555555;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 16px;
+  padding: 2px 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .navbar { padding: 0 12px; gap: 10px; }
+  .nav-links { min-width: 0; }
+}

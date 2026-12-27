@@ -24,7 +24,8 @@ The goal of this project is to create a simple yet functional portfolio that can
 * Responsive design (works on desktop & mobile)
 * Interactive UI components
 * Project showcase section
-* Functional calculator project included
+* Resume download
+* Playground of React practice apps
 * Clean and minimal layout
 
 ---
@@ -41,11 +42,11 @@ The goal of this project is to create a simple yet functional portfolio that can
 
 ```
 src/
-│── components/
-│── pages/
-│── assets/
-│── App.js
-│── index.js
+│── data.js        # portfolio content (edit this to update the site)
+│── intropage.js   # portfolio page
+│── portfolio.css
+│── home.js        # /playground, links to the practice apps
+│── App.js         # navigation and routes
 ```
 
 ---

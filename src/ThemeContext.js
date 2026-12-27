@@ -160,6 +160,7 @@ export function ThemeProvider({ children }) {
         "--card":        theme.card,
         "--border":      theme.border,
         "--accent":      theme.accent,
+        "--on-accent":   ["peach", "yellow", "green"].includes(themeName) ? "#111111" : "#ffffff",
         "--accent-hover":theme.accentHover,
         "--text":        theme.text,
         "--text-muted":  theme.textMuted,

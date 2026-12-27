@@ -29,13 +29,13 @@ function Home() {
       <header className="site-header">
 
         <div className="header-left">
-          <h1>Portfolio</h1>
-          <span className="header-sub">React Projects</span>
+          <h1>Playground</h1>
+          <span className="header-sub">Small apps built while learning React</span>
         </div>
 
       </header>
 
-      <p className="section-label">My Projects</p>
+      <p className="section-label">Practice Apps</p>
 
       <div className="grid">
         {projects.map(({ path, label, icon: Icon }) => (

@@ -1,8 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import Intro from './intropage';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+// Jest 27 (bundled with react-scripts) can't resolve react-router v7, so stub Link.
+jest.mock('react-router-dom', () => ({ Link: ({ children }) => <span>{children}</span> }), { virtual: true });
+
+test('renders the portfolio with its main sections', () => {
+  render(<Intro />);
+  ['About', 'Skills', 'Projects', 'Experience', 'Education', 'Contact'].forEach((name) =>
+    expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+  );
 });

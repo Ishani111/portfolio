@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Link, NavLink } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { ThemeProvider, useTheme } from "./ThemeContext";
 import Signin from "./login";
 import Stopwatch from "./stopwatch";
@@ -17,25 +18,23 @@ import Intro from "./intropage";
 import Footer from "./footer";
 import SnakeGame from "./Snakegame";
 
-const navLinks = [
-  { path: "/home", label: "Home" },
-  { path: "/stopwatch", label: "Stopwatch" },
-  { path: "/login", label: "Login" },
-  { path: "/Registration", label: "Register" },
-  { path: "/Todo", label: "To-do" },
-  { path: "/Factorial", label: "Factorial" },
-  { path: "/ThemeToggle", label: "Theme" },
-  { path: "/counter", label: "Counter" },
-  { path: "/Student", label: "Student" },
-  { path: "/Weather", label: "Weather" },
-  { path: "/Map", label: "Map" },
-  { path: "/Calculator", label: "Calculator" },
-  {path: "/SnakeGame", label:"SnakeGame"},
-  {path: "/", label:"Intropage"},
-];
+const sections = ["about", "skills", "projects", "experience", "education", "contact"];
+
+// Scrolls to the section named in the URL hash, or to the top on a new page.
+function ScrollToHash() {
+  const { pathname, hash, key } = useLocation();
+
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, key]);
+
+  return null;
+}
 
 function Layout() {
-  const { theme } = useTheme();
+  const { theme, themeName, setThemeName } = useTheme();
 
   return (
     <div className="page-wrapper" style={{ background: theme.bg, minHeight: "100vh", transition: "background 0.3s" }}>
@@ -46,24 +45,26 @@ function Layout() {
           </Link>
         </div>
         <div className="nav-links">
-          {navLinks.map(({ path, label }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === "/"}
-              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
-              style={({ isActive }) => ({
-                color: isActive ? theme.accent : theme.textMuted,
-              })}
-            >
-              {label}
-            </NavLink>
+          {sections.map((id) => (
+            <Link key={id} className="nav-link" to={`/#${id}`} style={{ color: "#bbbbbb" }}>
+              {id}
+            </Link>
           ))}
         </div>
+        <button
+          type="button"
+          className="theme-btn"
+          onClick={() => setThemeName(themeName === "light" ? "dark" : "light")}
+          aria-label="Switch between light and dark theme"
+        >
+          ◐
+        </button>
       </nav>
 
+      <ScrollToHash />
       <main style={{ flex: 1 }}>
       <Routes>
+        <Route path="/playground" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Signin />} />
         <Route path="/stopwatch" element={<Stopwatch />} />

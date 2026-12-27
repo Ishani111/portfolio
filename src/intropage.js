@@ -1,180 +1,124 @@
-import { useNavigate } from "react-router-dom";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import "./intro.css";
-import myImage from './MyImage (2).jpeg';
+import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
+import { profile, about, highlights, skills, projects, experience, education, achievements } from "./data";
+import photo from "./profile.jpeg";
+import "./portfolio.css";
+
+function Section({ id, title, children }) {
+  return (
+    <section className="pf-section" id={id}>
+      <h2 className="pf-heading">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+const external = { target: "_blank", rel: "noreferrer" };
 
 function Intro() {
-  const navigate = useNavigate();
-
-  const skills = [
-    { label: "React",              pct: 80 },
-    { label: "JavaScript",         pct: 75 },
-    { label: "CSS3",               pct: 85 },
-    { label: "REST APIs",          pct: 70 },
-    { label: "Responsive Design",  pct: 80 },
-  ];
-
   return (
-    <div className="intro-page">
-
-      {/* ══ HERO SECTION ══════════════════════════════════════════════════════ */}
-      <section className="hero">
-        <div className="hero-inner">
-
-          <div className="hero-text">
-            <span className="hero-greeting">Hi, I'm</span>
-            <h1 className="hero-name">{/* Your Name */}ISHANI</h1>
-            <h2 className="hero-role">Frontend Developer</h2>
-            <p className="hero-bio">
-              {/* Your bio */}
-              A passionate developer who builds small interactive
-              applications using React — from tools like to-do lists
-              and calculators to live APIs like weather and maps.
-            </p>
-
-            <div className="hero-actions">
-              <button className="btn-primary" onClick={() => navigate("/home")}>
-                View Projects
-              </button>
-              <a className="btn-outline" href="#contact">Contact Me</a>
-            </div>
-
-            <div className="hero-socials">
-              <a className="hero-social" href="https://github.com/ishani111" target="_blank" rel="noreferrer">
-                <FaGithub size={20} />
-                <span>GitHub</span>
-              </a>
-              <a className="hero-social" href="https://linkedin.com/in/ishani-dev" target="_blank" rel="noreferrer">
-                <FaLinkedin size={20} />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-avatar">
-            <div className="avatar-ring">
-                <img className="avatar-ring" src={myImage} alt="Description" />
-              </div>
-            <div className="avatar-tag">Open to Work</div>
-          </div>
-
-        </div>
-
-        <div className="hero-scroll" onClick={() => document.getElementById("about").scrollIntoView({ behavior: "smooth" })}>
-          <span>Scroll Down</span>
-          <div className="scroll-arrow">↓</div>
-        </div>
-      </section>
-
-      {/* ══ ABOUT SECTION ═════════════════════════════════════════════════════ */}
-      <section className="about-section" id="about">
-        <div className="section-header">
-          <span className="section-tag">About Me</span>
-          <h3 className="section-title">My Introduction</h3>
-        </div>
-
-        <div className="about-grid">
-          <div className="about-stats">
-            {[
-              { num: "10+", desc: "Projects Built"     },
-              { num: "3+",  desc: "APIs Integrated"    },
-              { num: "1+",  desc: "Years of Learning"  },
-            ].map(({ num, desc }) => (
-              <div key={desc} className="about-stat">
-                <span className="about-stat-num">{num}</span>
-                <span className="about-stat-desc">{desc}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="about-content">
-            <p className="about-text">
-              {/* Your about text */}
-              I build small interactive applications using React.
-              This portfolio is a collection of my experiments and learning —
-              each project taught me something new about frontend development.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ SKILLS SECTION ════════════════════════════════════════════════════ */}
-      <section className="skills-section" id="skills">
-        <div className="section-header">
-          <span className="section-tag">Skills</span>
-          <h3 className="section-title">My Technical Level</h3>
-        </div>
-
-        <div className="skills-grid">
-          {skills.map(({ label, pct }) => (
-            <div key={label} className="skill-item">
-              <div className="skill-top">
-                <span className="skill-label">{label}</span>
-                <span className="skill-pct">{pct}%</span>
-              </div>
-              <div className="skill-bar-bg">
-                <div className="skill-bar-fill" style={{ width: `${pct}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══ EDUCATION SECTION ═════════════════════════════════════════════════ */}
-      <section className="edu-section" id="education">
-        <div className="section-header">
-          <span className="section-tag">Education</span>
-          <h3 className="section-title">My Education Journey</h3>
-        </div>
-
-        <div className="edu-timeline">
-          {[
-            {
-              degree: "BTECH Computer Science",       // e.g. B.Tech Computer Science
-              school: "United College Of Engineering And Research",   // e.g. VIT Vellore
-              year:   "2024 – ongoing",
-              detail: "SGPA upto now: 8.2", // e.g. CGPA, subjects
-            },
-            {
-              degree: "Inter college",
-              school: "Bethany Convent School",
-              year:   "2023 – 2024",
-              detail: "76%",
-            },
-          ].map(({ degree, school, year, detail }, i) => (
-            <div key={i} className="edu-item">
-              <div className="edu-dot" />
-              <div className="edu-body">
-                <div className="edu-year">{year}</div>
-                <div className="edu-degree">{degree}</div>
-                <div className="edu-school">{school}</div>
-                <div className="edu-detail">{detail}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ══ CONTACT SECTION ═══════════════════════════════════════════════════ */}
-      <section className="contact-section" id="contact">
-        <div className="section-header">
-          <span className="section-tag">Contact</span>
-          <h3 className="section-title">Get In Touch</h3>
-        </div>
-
-        <div className="contact-grid">
-          {[
-            { label: "LinkedIn", value: "linkedin.com/in/ishani-dev",    href: "https://linkedin.com/in/ishani-dev" },
-            { label: "GitHub",   value: "github.com/ishani111",   href: "https://github.com/ishani111"  },
-          ].map(({ label, value, href }) => (
-            <a key={label} className="contact-card" href={href} target="_blank" rel="noreferrer">
-              <span className="contact-label">{label}</span>
-              <span className="contact-value">{value}</span>
+    <div className="pf-page">
+      <header className="pf-hero">
+        <div>
+          <p className="pf-status">{profile.status}</p>
+          <h1 className="pf-name">{profile.name}</h1>
+          <p className="pf-role">{profile.role}</p>
+          <p className="pf-intro">{profile.intro}</p>
+          <div className="pf-actions">
+            <a className="pf-btn pf-btn-solid" href={profile.resume} download>
+              <FaDownload aria-hidden="true" /> Resume
             </a>
-          ))}
+            <Link className="pf-btn" to="/#projects">View projects</Link>
+          </div>
+          <div className="pf-links">
+            <a href={profile.github} {...external}><FaGithub aria-hidden="true" /> GitHub</a>
+            <a href={profile.linkedin} {...external}><FaLinkedin aria-hidden="true" /> LinkedIn</a>
+            <a href={`mailto:${profile.email}`}><FaEnvelope aria-hidden="true" /> Email</a>
+          </div>
         </div>
-      </section>
+        <img className="pf-photo" src={photo} alt={profile.name} />
+      </header>
 
+      <Section id="about" title="About">
+        {about.map((text) => <p className="pf-text" key={text}>{text}</p>)}
+        <dl className="pf-stats">
+          {highlights.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="skills" title="Skills">
+        {skills.map(({ group, items }) => (
+          <div className="pf-skill-row" key={group}>
+            <h3>{group}</h3>
+            <ul className="pf-tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+        ))}
+      </Section>
+
+      <Section id="projects" title="Projects">
+        {projects.map((p) => (
+          <article className="pf-card" key={p.title}>
+            <div className="pf-card-top">
+              <h3>{p.title}</h3>
+              <a href={p.github} {...external} aria-label={`${p.title} code on GitHub`}>
+                <FaGithub aria-hidden="true" /> Code
+              </a>
+            </div>
+            <p className="pf-text">{p.summary}</p>
+            <ul className="pf-points">{p.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            <ul className="pf-tags">{p.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+          </article>
+        ))}
+        <p className="pf-text">
+          More from my learning: <Link className="pf-inline" to="/playground">React practice apps →</Link>
+        </p>
+      </Section>
+
+      <Section id="experience" title="Experience">
+        {experience.map((e) => (
+          <article className="pf-entry" key={e.role}>
+            <p className="pf-period">{e.period}</p>
+            <h3>{e.role}</h3>
+            <p className="pf-org">{e.org}</p>
+            <ul className="pf-points">{e.points.map((point) => <li key={point}>{point}</li>)}</ul>
+            {e.link && <a className="pf-inline" href={e.link.href} {...external}>{e.link.label} →</a>}
+          </article>
+        ))}
+      </Section>
+
+      <Section id="education" title="Education">
+        {education.map((e) => (
+          <article className="pf-entry" key={e.title}>
+            <p className="pf-period">{e.period}</p>
+            <h3>{e.title}</h3>
+            <p className="pf-org">{e.school} · {e.detail}</p>
+          </article>
+        ))}
+      </Section>
+
+      <Section id="achievements" title="Achievements">
+        {achievements.map((a) => (
+          <article className="pf-entry" key={a.title}>
+            <h3>{a.title}</h3>
+            <p className="pf-org">{a.detail}</p>
+          </article>
+        ))}
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <p className="pf-text">
+          I'm looking for software development internships. Based in {profile.location}.
+        </p>
+        <div className="pf-actions">
+          <a className="pf-btn pf-btn-solid" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a className="pf-btn" href={profile.linkedin} {...external}>Message on LinkedIn</a>
+        </div>
+      </Section>
     </div>
   );
 }
